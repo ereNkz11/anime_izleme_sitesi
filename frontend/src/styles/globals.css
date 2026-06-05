@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Uygulamanın koyu tema taban renkleri burada tanımlanır. */
+body {
+  @apply bg-slate-100 text-slate-900 antialiased;
+}
+
+html.dark body {
+  @apply bg-background text-slate-100;
+}
+
+/* Ortak düzen genişliği için tekrar kullanılabilir yardımcı sınıf. */
+.page-container {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.card-surface {
+  @apply rounded-2xl border border-slate-200 bg-white/80 shadow-lg shadow-slate-200/60;
+}
+
+html.dark .card-surface {
+  @apply border-slate-800 bg-slate-900/70 shadow-black/20;
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none ring-0 transition placeholder:text-slate-500 focus:border-violet-500;
+}
+
+html.dark .input-field {
+  @apply border-slate-700 bg-slate-950 text-slate-100 placeholder:text-slate-500;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-violet-500;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white/80 px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:border-slate-400 hover:bg-white;
+}
+
+html.dark .btn-secondary {
+  @apply border-slate-700 bg-slate-900 text-slate-100 hover:border-slate-600 hover:bg-slate-800;
+}
+
+/* iPhone glow nav link efekti */
+.nav-glow-item {
+  @apply relative rounded-full px-4 py-1.5 text-sm font-medium text-slate-700 transition-all duration-300;
+  background: transparent;
+}
+html.dark .nav-glow-item {
+  @apply text-slate-300;
+}
+.nav-glow-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(59,130,246,0.1));
+  border: 1px solid rgba(255,255,255,0.06);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.nav-glow-item:hover::before {
+  opacity: 1;
+}
+.nav-glow-item:hover {
+  color: #fff;
+  text-shadow: 0 0 12px rgba(167,139,250,0.8), 0 0 24px rgba(139,92,246,0.4);
+}
+
+/* Hareketli sahne ışığı arka plan */
+@keyframes aurora-move {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes spotlight-drift {
+  0%   { transform: translate(0px, 0px) scale(1); opacity: 0.18; }
+  25%  { transform: translate(80px, -40px) scale(1.1); opacity: 0.22; }
+  50%  { transform: translate(-60px, 60px) scale(0.95); opacity: 0.15; }
+  75%  { transform: translate(40px, 80px) scale(1.05); opacity: 0.2; }
+  100% { transform: translate(0px, 0px) scale(1); opacity: 0.18; }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(139,92,246,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 70%, rgba(59,130,246,0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 50% 10%, rgba(236,72,153,0.10) 0%, transparent 70%),
+    #05050f;
+  animation: spotlight-drift 14s ease-in-out infinite;
+  pointer-events: none;
+}
+
+html:not(.dark) body::before {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(139,92,246,0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 70%, rgba(59,130,246,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 50% 10%, rgba(236,72,153,0.06) 0%, transparent 70%),
+    #f1f5f9;
+}
+
+html:not(.dark) .text-white {
+  @apply text-slate-900;
+}
+
+html:not(.dark) .text-slate-300 {
+  @apply text-slate-700;
+}
+
+html:not(.dark) .text-slate-400 {
+  @apply text-slate-600;
+}

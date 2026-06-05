@@ -1,0 +1,17 @@
+flowchart LR
+  Guest[Misafir] --> Register[Kayıt Ol]
+  Guest --> Login[Giriş Yap]
+  Member[Üye] --> Browse[Anime Listele/Ara]
+  Member --> Watch[Bölüm İzle]
+  Member --> Favorite[Favori Yönet]
+  Member --> Lists[Özel Liste Yönet]
+  Member --> Review[Yorum/Puan Ver]
+  Member --> Subscription[Premium Satın Al]
+  ContentManager[İçerik Yöneticisi] --> ManageAnime[Anime/Sezon/Bölüm Yönet]
+  ContentManager --> ManageGenres[Tür Yönetimi]
+  ContentManager --> Moderate[Yorum Moderasyonu]
+  Admin[Admin] --> ManageUsers[Kullanıcı/Rol Yönetimi]
+  Admin --> Analytics[Dashboard ve Analitik]
+  Admin --> Subscriptions[Abonelik Kayıtları]
+  Admin --> ManageGenres
+  Watch --> PremiumGate[Premium bölümde aktif abonelik kontrolü]

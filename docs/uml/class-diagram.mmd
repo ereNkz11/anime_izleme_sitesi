@@ -1,0 +1,80 @@
+classDiagram
+  class User {
+    +int id
+    +string email
+    +string account_status
+  }
+  class Role {
+    +int id
+    +string name
+  }
+  class Anime {
+    +int id
+    +string title
+    +string slug
+  }
+  class Season {
+    +int id
+    +int anime_id
+    +int season_number
+  }
+  class Episode {
+    +int id
+    +int season_id
+    +string video_url
+    +bool is_premium
+  }
+  class Favorite {
+    +int id
+    +int user_id
+    +int anime_id
+  }
+  class UserList {
+    +int id
+    +int user_id
+    +string name
+  }
+  class UserListItem {
+    +int id
+    +int list_id
+    +int anime_id
+  }
+  class Review {
+    +int id
+    +int user_id
+    +int anime_id
+    +string review_status
+  }
+  class Rating {
+    +int id
+    +int user_id
+    +int anime_id
+    +int rating_value
+  }
+  class WatchHistory {
+    +int id
+    +int user_id
+    +int episode_id
+    +int watched_duration
+  }
+  class Subscription {
+    +int id
+    +int user_id
+    +date start_date
+    +date end_date
+  }
+
+  Role "1" --> "*" User
+  User "1" --> "*" Favorite
+  User "1" --> "*" UserList
+  UserList "1" --> "*" UserListItem
+  Anime "1" --> "*" UserListItem
+  Anime "1" --> "*" Season
+  Season "1" --> "*" Episode
+  User "1" --> "*" Review
+  User "1" --> "*" Rating
+  Anime "1" --> "*" Review
+  Anime "1" --> "*" Rating
+  User "1" --> "*" WatchHistory
+  Episode "1" --> "*" WatchHistory
+  User "1" --> "*" Subscription

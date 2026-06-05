@@ -1,0 +1,32 @@
+sequenceDiagram
+  participant U as Kullanıcı
+  participant FE as Frontend
+  participant API as Backend API
+  participant SUB as Subscription Service
+  participant DB as PostgreSQL
+
+  U->>FE: Bölüm sayfasını açar
+  FE->>API: GET /episodes/{id}
+  API->>DB: Bölüm sorgusu
+  DB-->>API: Bölüm kaydı
+  API-->>FE: Bölüm detay
+
+  U->>FE: Oynat
+  FE->>API: GET /episodes/{id}/stream
+  alt Premium bölüm
+    API->>SUB: has_premium_access(user_id)
+    SUB->>DB: subscriptions sorgusu
+    DB-->>SUB: aktif abonelik var / yok
+    SUB-->>API: kontrol sonucu
+    alt Abonelik var
+      API-->>FE: 200 Stream
+    else Abonelik yok
+      API-->>FE: 403 Premium içerik için aktif abonelik gereklidir
+    end
+  else Ücretsiz bölüm
+    API-->>FE: 200 Stream
+  end
+  FE->>API: POST /history/episodes/{id}
+  API->>DB: İzleme geçmişi upsert
+  DB-->>API: OK
+  API-->>FE: Güncel izleme durumu

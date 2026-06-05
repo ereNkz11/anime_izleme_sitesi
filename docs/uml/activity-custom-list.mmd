@@ -1,0 +1,14 @@
+flowchart TD
+  A[Giriş yapıldı] --> B[Listelerim ekranı]
+  B --> C{Liste var mı?}
+  C -- Hayır --> D[Yeni liste oluştur]
+  D --> E[Liste kaydet]
+  C -- Evet --> F[Liste seç]
+  E --> F
+  F --> G[Anime seç]
+  G --> H[POST /lists/{id}/items]
+  H --> I[Listede anime görünür]
+  I --> J{Kaldırılacak mı?}
+  J -- Evet --> K[DELETE /lists/{id}/items/{itemId}]
+  K --> I
+  J -- Hayır --> L[Bitiş]

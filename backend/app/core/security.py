@@ -1,0 +1,52 @@
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+from typing import Any
+
+from jose import JWTError, jwt
+from passlib.context import CryptContext
+
+from app.core.config import settings
+
+
+# Şifre doğrulama ve hash üretme işlemleri merkezi olarak burada tutulur.
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+
+# Düz metin şifre ile hashlenmiş şifreyi karşılaştırır.
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    return pwd_context.verify(plain_password, hashed_password)
+
+
+# Yeni kullanıcı parolalarını güvenli biçimde hashler.
+def get_password_hash(password: str) -> str:
+    return pwd_context.hash(password)
+
+
+# JWT access token üretir ve son kullanma zamanını içine yazar.
+def create_access_token(data: dict[str, Any], expires_delta: timedelta | None = None) -> str:
+    to_encode = data.copy()
+    expire = datetime.now(timezone.utc) + (
+        expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+    )
+    to_encode.update(
+        {
+            "exp": expire,
+            "iat": datetime.now(timezone.utc),
+        }
+    )
+    return jwt.encode(to_encode, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+
+
+# JWT token içeriğini doğrulayıp çözer.
+def decode_token(token: str) -> dict[str, Any]:
+    return jwt.decode(token, settings.JWT_SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])
+
+
+__all__ = [
+    "JWTError",
+    "create_access_token",
+    "decode_token",
+    "get_password_hash",
+    "verify_password",
+]

@@ -1,0 +1,21 @@
+# Geliştirme ortamında kod kalitesi ve linting araçları
+-r base.txt
+
+# Kod formatı standardizasyonu
+black==24.10.0
+
+# Import sıralamayı otomatik düzenler
+isort==5.13.2
+
+# Hızlı Python linter (çoklu kontroller)
+ruff==0.8.2
+
+# Kod karmaşıklığı analizi (opsiyonel)
+pylint==3.3.2
+
+# Tip kontrolleri
+mypy==1.14.1
+
+# Test çalıştırma ve kapsama raporu
+pytest==8.3.4
+pytest-cov==6.0.0
